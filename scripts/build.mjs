@@ -10,6 +10,7 @@ const parts = [
   ["base", "css/base.css"],
   ["components", "css/components.css"],
   ["prose", "css/prose.css"],
+  ["site", "css/site.css"],
 ];
 
 // @property は層の外に出す

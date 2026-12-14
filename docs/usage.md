@@ -41,7 +41,19 @@ CSS には入れていない。`<head>` に次を置く(`css/fonts.css` を @imp
 
 ## 上書き
 
-`dist/krz.css` は全体を `@layer krz.tokens, krz.base, krz.components, krz.prose` に入れてある。使う側の層のない CSS は、詳細度に関係なく必ず勝つ。トークンを変えるときは自分の CSS で `:root { --color-primary: … }` と書けばよい。アプリ固有のトークン(Deck のサイドバーの色など)はアプリ側に置く。
+`dist/krz.css` は全体を `@layer krz.tokens, krz.base, krz.components, krz.prose, krz.site` に入れてある。使う側の層のない CSS は、詳細度に関係なく必ず勝つ。トークンを変えるときは自分の CSS で `:root { --color-primary: … }` と書けばよい。アプリ固有のトークン(Deck のサイドバーの色など)はアプリ側に置く。
+
+## サイトとアプリ
+
+既定はサイト(ポートフォリオ)に合わせてある: 本文 16px・行間 1.7、スクロールバーはミントのレールに緑のつまみ。アプリ(Deck)は詰めて使う。
+
+```css
+:root { --text-body: 15px; --leading: 1.6; }
+```
+
+```html
+<html class="sb-auto">  <!-- スクロール中だけバーを出す。trackScrolling() と組み合わせる -->
+```
 
 ## 文字の大きさ
 
@@ -54,3 +66,5 @@ CSS には入れていない。`<head>` に次を置く(`css/fonts.css` を @imp
 | `trackScrolling()` | `<html class="sb-auto">` のとき、スクロール中と端に寄ったときだけバーを出す |
 | `glassScroll(el)` | `.gscroll` の続きがある側に `more-*` を付けてフェードさせる。戻り値で止める |
 | `busySpin(el, n)` | `.busy-spin` の中にドット絵の輪を作る |
+| `reveal()` | `[data-reveal]` が画面に入ったら `.is-revealed` を付ける |
+| `crownSvg()` | ポートフォリオの王冠の SVG 文字列を返す |

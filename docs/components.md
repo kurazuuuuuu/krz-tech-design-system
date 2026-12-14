@@ -1,6 +1,6 @@
 # 部品
 
-class 名は Deck と同じ。状態は `aria-pressed` `aria-selected` `aria-expanded` `aria-current` `data-p` で表し、見た目だけのクラスを増やさない。すべての例は見本(README のリンク)で動く。
+アプリ(Deck)の部品とサイト(ポートフォリオのトップと artifacts)の形の両方を持つ。アプリの部品の class 名は Deck と同じ。状態は `aria-pressed` `aria-selected` `aria-expanded` `aria-current` `data-p` で表し、見た目だけのクラスを増やさない。すべての例は見本(README のリンク)で動く。
 
 | 部品 | class | メモ |
 | --- | --- | --- |
@@ -23,3 +23,20 @@ class 名は Deck と同じ。状態は `aria-pressed` `aria-selected` `aria-exp
 | 文字 | `.doto` `.date` `.logo` `.note` `.sr-only` | |
 | 並べ | `.inner` `.row` `.stack` | 幅 1100 の中央寄せ、横並び、縦並び |
 | 動き | `.item-in`、keyframes `item-in` `item-out` | View Transitions の追加・削除にも使う |
+
+## サイトの形(css/site.css と、部品のサイト向けの版)
+
+| 部品 | class | メモ |
+| --- | --- | --- |
+| 斜めの節 | `.slant` + `.bg-mint` / `.bg-white` / `.bg-primary`、最後は `.slant.end` | 続けて置くと境目が斜めに重なる。深さは `--section-cut` |
+| 頭の帯 | `.masthead` | artifacts の緑の帯。下だけ斜め |
+| 節の見出し | `.section-heading > .num, div > h2 + p, svg.crown` | 番号と英語の見出しは Doto、日本語の小見出し。王冠は `crownSvg()`。出るとき太さと丸みが変わる |
+| ヒーロー | `.hero-title` `.deco-band` `.deco-dots` `.sticker` `.scroll-cue` | 帯の傾きは `--deco-angle` |
+| 押せるカード | `.card.pad.press` / `a.card` | ホバーで押し込む。画像に `.slide-band` を入れるとホバーで斜めの帯が流れ込む |
+| 小さなタグ | `.chips > .chip.soft` | 技術名など |
+| 札 | `.badge` `.primary` `.neon` `.mint` | Doto の小さな pill(MAIN、AWARD など) |
+| 項目と値 | `dl.spec > div > dt + dd` | 項目名は Doto、点線で区切る |
+| ボタン | `.btn.lift` `.ibtn.lg` | 連絡先や「もっと見る」、SNS の丸いリンク |
+| リンク | `.link` | 下線が伸びる |
+| フッター | `.site-footer` か `.slant.end.bg-primary`、`.to-top` | |
+| 動き | `[data-reveal]` + `reveal()`、`.progress-bar` | スクロールで出る、読んだ位置の帯 |

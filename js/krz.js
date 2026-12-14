@@ -72,3 +72,35 @@ export function busySpin(el, n = 12) {
     }
   }
 }
+
+// [data-reveal] が画面に入ったら .is-revealed を付ける。同じ親の中では順に --reveal-index を振る
+export function reveal(root = document) {
+  const els = [...root.querySelectorAll("[data-reveal]")];
+  const seen = new Map();
+  for (const el of els) {
+    const n = seen.get(el.parentElement) ?? 0;
+    if (!el.style.getPropertyValue("--reveal-index")) el.style.setProperty("--reveal-index", n);
+    seen.set(el.parentElement, n + 1);
+  }
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add("is-revealed");
+      io.unobserve(e.target);
+    }
+  }, { rootMargin: "0px 0px -10% 0px" });
+  for (const el of els) io.observe(el);
+  return () => io.disconnect();
+}
+
+// ポートフォリオの王冠(ドットで描いた輪郭)の SVG 文字列
+export function crownSvg(className = "crown") {
+  const cols = 29, rows = 10, peaks = [0, 14, 28];
+  const top = (c) => Math.min(...peaks.map((p) => Math.abs(c - p)));
+  let dots = "";
+  for (let c = 0; c < cols; c++)
+    for (let r = 0; r < rows; r++)
+      if (r === top(c) || r === rows - 1 || (r > top(c) && (c === 0 || c === cols - 1)))
+        dots += `<circle cx="${c + 0.5}" cy="${r + 0.5}" r="0.46"/>`;
+  return `<svg class="${className}" viewBox="0 0 ${cols} ${rows}" aria-hidden="true">${dots}</svg>`;
+}

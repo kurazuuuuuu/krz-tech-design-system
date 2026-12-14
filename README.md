@@ -1,6 +1,6 @@
 # krz-tech-design-system
 
-krz-tech のプロジェクト(Deck、ポートフォリオ、artifacts、プロトタイプ)で共通に使うデザインシステム。トークン、CSS、部品の class、小さな JS をまとめている。
+krz-tech のプロジェクト(Deck、ポートフォリオ、artifacts、プロトタイプ)で共通に使うデザインシステム。トークン、CSS、部品の class、小さな JS をまとめている。アプリ(Deck)の部品と、サイト(ポートフォリオ)の斜めの帯や節の見出しの両方を持つ。
 
 - 見本: https://claude.ai/artifact/88nYoacbSb3ETDi2mmUPyT(`showcase/index.html` から作る)
 - 使い方: [docs/usage.md](docs/usage.md)

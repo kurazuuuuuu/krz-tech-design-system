@@ -18,6 +18,9 @@
   --font-display: "Doto", "Poppins", monospace;
   --font-mono: "JetBrains Mono", "Zen Maru Gothic", monospace;
   --doto: "ROND" 100, "wght" 900;
+  /* 本文の大きさと行間。既定はサイト(ポートフォリオ)。アプリは :root で 15px / 1.6 などに詰める */
+  --text-body: 16px;
+  --leading: 1.7;
 
   /* 色 */
   --color-bg: light-dark(#f3fbf6, #161b18);
@@ -50,6 +53,9 @@
   --color-toast-bg: light-dark(#16241b, #26332b);
   --color-shadow-card: light-dark(#4fcf72, #25362b);
   --color-shadow-btn: light-dark(#16241b, #101612);
+  /* サイトの節の地(3D などの背景を少し透かす) */
+  --color-band-mint: light-dark(rgb(223 243 234 / 0.92), rgb(37 46 40 / 0.92));
+  --color-band-white: light-dark(rgb(255 255 255 / 0.94), rgb(30 36 32 / 0.94));
 
   /* 優先度(0 が最優先)。数字は画面に出さず、濃さだけで見せる */
   --p0: light-dark(#16241b, #8fc49c);
@@ -78,6 +84,10 @@
   --radius-card: 14px;
   --radius-pill: 999px;
 
+  /* 斜めの形(ポートフォリオ)。帯の傾きと、節の上下を斜めに切る深さ */
+  --deco-angle: -12deg;
+  --section-cut: min(21.26vw, 320px);
+
   /* 線と影 */
   --border: 2px solid var(--color-border);
   --shadow-card: 6px 6px 0 var(--color-shadow-card);
@@ -92,6 +102,8 @@
   /* ポートフォリオの旧名(移行が済んだら消す) */
   --color-primary-rgb: 79 207 114;
   --color-ink-rgb: 22 36 27;
+  --color-mint-rgb: 223 243 234;
+  --color-surface-rgb: 255 255 255;
   --color-text-on-dark: #dff3ea;
   --card-radius: var(--radius-card);
   --card-shadow: var(--shadow-card);
