@@ -182,7 +182,7 @@ code, kbd, pre { font-family: var(--font-mono); }
 .sheet { background: var(--color-surface); border: var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: clamp(16px, 3vw, 28px); }
 
 /* ボタン */
-.btn { text-decoration: none; min-height: 44px; padding: 0 20px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; border: var(--border); border-radius: var(--radius-pill); background: var(--color-surface); cursor: pointer; white-space: nowrap; transition: background var(--ease), translate var(--ease), box-shadow var(--ease); }
+.btn { color: var(--color-ink); text-decoration: none; min-height: 44px; padding: 0 20px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; border: var(--border); border-radius: var(--radius-pill); background: var(--color-surface); cursor: pointer; white-space: nowrap; transition: background var(--ease), translate var(--ease), box-shadow var(--ease); }
 .btn:hover { background: var(--color-neon); color: var(--color-on-accent); }
 .btn.primary { background: var(--color-primary); color: var(--color-on-accent); box-shadow: var(--shadow-button); }
 .btn.primary:hover { background: var(--color-neon); color: var(--color-on-accent); }
@@ -193,7 +193,7 @@ code, kbd, pre { font-family: var(--font-mono); }
 .btn.danger:hover { background: var(--color-error-bg); color: var(--color-error); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; background: var(--color-surface); color: var(--color-ink); box-shadow: none; }
 .btn.small { min-height: 36px; padding: 0 14px; font-size: calc(13px * var(--ts, 1)); }
-.ibtn { width: 44px; height: 44px; flex: none; display: inline-grid; place-items: center; border: var(--border); border-radius: 50%; background: var(--color-surface); cursor: pointer; transition: background var(--ease); }
+.ibtn { color: var(--color-ink); width: 44px; height: 44px; flex: none; display: inline-grid; place-items: center; border: var(--border); border-radius: 50%; background: var(--color-surface); cursor: pointer; transition: background var(--ease); }
 .ibtn:hover { background: var(--color-neon); color: var(--color-on-accent); }
 .ibtn svg { width: 20px; height: 20px; }
 
@@ -215,7 +215,7 @@ code, kbd, pre { font-family: var(--font-mono); }
 .hit { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; cursor: pointer; }
 
 /* チップ */
-.chip { display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; min-height: 30px; font-family: var(--font-latin); font-size: calc(12px * var(--ts, 1)); font-weight: 700; line-height: 1; border: 2px solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-surface); white-space: nowrap; }
+.chip { color: var(--color-ink); display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; min-height: 30px; font-family: var(--font-latin); font-size: calc(12px * var(--ts, 1)); font-weight: 700; line-height: 1; border: 2px solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-surface); white-space: nowrap; }
 .chip .date { display: block; }
 .chip .k { font-family: var(--font-body); font-size: calc(11px * var(--ts, 1)); }
 .chip.do { background: var(--color-surface-mint); }
