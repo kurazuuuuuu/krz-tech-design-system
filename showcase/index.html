@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>krz-tech design system</title>
+<meta name="claude:search" content="krz-tech のデザインシステムの見本帳。色、書体、余白と角丸、ボタン、入力、チップ、メニュー、優先度、カード、通知、読み込み表示、長い文章の部品を、ライトとダークで並べて見られる。緑と濃い緑の線、ずらした影、ドット柄の地、Doto の見出しが特徴のスタイルガイド。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@0..100,100..900&family=Zen+Maru+Gothic:wght@500;700;900&family=Poppins:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../dist/krz.css">
+<style>
+/* 見本のページだけの並べ方 */
+html { scroll-padding-top: 72px; }
+.mast { background: var(--color-primary); color: var(--color-on-accent); padding-block: 28px clamp(64px, 12vw, 140px); clip-path: polygon(0 0, 100% 0, 100% calc(100% - min(10vw, 110px)), 0 100%); }
+.mast .inner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.mast h1 { font-size: clamp(40px, 7vw, 88px); line-height: 1.02; margin: 12px 0 18px; }
+.mast .chip { border-color: var(--color-on-accent); }
+.hero { display: grid; }
+.hero .sheet { padding: 18px 18px 56px; display: grid; align-content: start; gap: 4px; color: var(--color-ink); margin-right: 10%; }
+.hero .card { width: min(280px, 72%); margin: -40px 0 0 auto; color: var(--color-ink); }
+.hero .card .media { aspect-ratio: auto; height: 96px; font-size: 2.6rem; }
+.hero h2 { font-size: 22px; margin-bottom: 8px; }
+.task { display: flex; align-items: center; gap: 10px; padding: 8px 4px; border-bottom: 1px solid var(--color-rule); }
+.task:last-child { border: 0; }
+.task .t { flex: 1; font-weight: 700; }
+.task.done .t { color: var(--color-ink-sub); text-decoration: line-through; }
+nav.toc { position: sticky; top: 0; z-index: 10; background: var(--color-bg); border-bottom: var(--border); }
+nav.toc .inner { display: flex; gap: 6px; overflow-x: auto; padding-block: 10px; }
+nav.toc a { flex: none; }
+section { padding-block: 40px 8px; }
+section > h2 { font-size: clamp(26px, 4vw, 36px); margin-bottom: 18px; }
+h3.doto { font-size: 15px; margin: 24px 0 10px; color: var(--color-ink-sub); }
+.grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }
+.box { background: var(--color-surface); border: var(--border); border-radius: var(--radius-card); padding: 18px; display: grid; gap: 12px; align-content: start; }
+code.n { font-size: 12px; color: var(--color-ink-sub); }
+.sw { display: grid; grid-template-columns: 1fr 1fr; height: 56px; border: var(--border); border-radius: var(--radius-md); overflow: hidden; }
+.sw span { display: block; }
+.swr { display: grid; gap: 4px; }
+.swr b { font-size: 13px; }
+.type p { margin: 0; }
+.scale { display: grid; gap: 6px; }
+.scale div { display: flex; align-items: center; gap: 10px; }
+.scale i { display: block; height: 16px; background: var(--color-primary); border-radius: 2px; }
+.shapes { display: flex; flex-wrap: wrap; gap: 18px; }
+.shapes div { width: 96px; height: 72px; background: var(--color-surface); border: var(--border); display: grid; place-items: center; }
+.demo { position: relative; min-height: 180px; overflow: hidden; border-radius: var(--radius-card); border: var(--border); background: var(--color-bg); }
+.demo .busy, .demo .toaster { position: absolute; }
+.demo .toaster { left: 12px; right: 12px; translate: none; width: auto; }
+.dd .dd-menu.static { position: static; margin-top: 8px; }
+.gwrap.list { height: 220px; border: var(--border); border-radius: var(--radius-card); background: var(--color-surface); overflow: hidden; }
+.gwrap.list .gscroll { padding: 8px 14px; }
+pre.use { margin: 0; padding: 14px 16px; font-size: 13px; color: #dff3ea; background: var(--color-code-bg); border-radius: var(--radius-md); overflow-x: auto; }
+footer { margin-top: 56px; padding-block: 24px; background: var(--color-primary); color: var(--color-on-accent); font-weight: 700; }
+@media (max-width: 760px) {
+  .mast .inner { grid-template-columns: minmax(0, 1fr); }
+  .hero .sheet { margin-right: 0; }
+}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="inner">
+    <div>
+      <span class="chip">v0.1.0</span>
+      <h1 class="doto">krz-tech<br>design system</h1>
+      <div class="row">
+        <a class="btn ink" href="#use">Use</a>
+        <a class="btn" href="https://github.com/kurazuuuuuu/krz-tech-design-system">GitHub</a>
+      </div>
+    </div>
+    <div class="hero" aria-label="部品を組み合わせた例">
+      <div class="sheet">
+        <div class="row" style="justify-content: space-between"><h2 class="doto">Today</h2><span class="date">2026-12-14</span></div>
+        <div class="task"><input class="chk" type="checkbox" aria-label="完了"><span class="pri" data-p="1"></span><span class="t">牛乳を買う</span><span class="chip now"><span class="date">Today</span></span></div>
+        <div class="task"><input class="chk" type="checkbox" aria-label="完了"><span class="pri" data-p="4"></span><span class="t">図書館に本を返す</span><span class="chip over">Due <span class="date">2026-12-12</span></span></div>
+        <div class="task done"><input class="chk" type="checkbox" checked aria-label="完了"><span class="pri" data-p="7"></span><span class="t">植木に水をやる</span><span class="chip ai">@Agent</span></div>
+      </div>
+      <article class="card">
+        <div class="media ink">HTML</div>
+        <header><time>2026-12-01</time><h3>サンプルの記事</h3></header>
+        <div class="card-tags"><span>#design</span><span>#css</span></div>
+      </article>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="目次"><div class="inner"></div></nav>
+
+<main class="inner">
+  <p class="note" style="margin-top: 20px">この見本のタスク、メモ、記事はすべて架空のサンプルです。</p>
+
+  <section id="color">
+    <h2 class="doto">Color</h2>
+    <div class="grid" id="swatches"></div>
+    <h3 class="doto">Priority</h3>
+    <div class="row" id="prio"></div>
+  </section>
+
+  <section id="type">
+    <h2 class="doto">Type</h2>
+    <div class="grid type">
+      <div class="box"><p class="doto" style="font-size: 40px; line-height: 1">Doto 2026</p><code class="n">--font-display / .doto .date .logo</code><p class="note">見出し、項目名、日付、空の状態</p></div>
+      <div class="box"><p style="font: 700 28px/1.3 var(--font-latin)">Poppins Aa</p><code class="n">--font-latin</code><p class="note">ボタン、チップ、英字</p></div>
+      <div class="box"><p style="font-size: 24px; font-weight: 700">丸ゴシックの本文</p><code class="n">--font-body</code><p class="note">本文と説明(Zen Maru Gothic)</p></div>
+      <div class="box"><p style="font: 600 20px/1.4 var(--font-mono)">const deck = 1;</p><code class="n">--font-mono</code><p class="note">コードとエディタ(JetBrains Mono)</p></div>
+    </div>
+  </section>
+
+  <section id="shape">
+    <h2 class="doto">Space &amp; Shape</h2>
+    <div class="grid">
+      <div class="box"><span class="doto">Space</span><div class="scale" id="space"></div></div>
+      <div class="box"><span class="doto">Radius</span><div class="shapes" id="radius"></div></div>
+      <div class="box"><span class="doto">Shadow</span><div class="shapes"><div style="border-radius: var(--radius-card); box-shadow: var(--shadow-card)"><code class="n">card</code></div><div style="border-radius: var(--radius-pill); box-shadow: var(--shadow-button); height: 44px"><code class="n">button</code></div></div></div>
+    </div>
+  </section>
+
+  <section id="buttons">
+    <h2 class="doto">Buttons</h2>
+    <div class="grid">
+      <div class="box"><div class="row"><button class="btn primary">Save</button><button class="btn">Cancel</button></div><code class="n">.btn.primary / .btn</code></div>
+      <div class="box"><div class="row"><button class="btn ink">Open</button><button class="btn small">Small</button><button class="btn" disabled>Disabled</button></div><code class="n">.btn.ink / .small / :disabled</code></div>
+      <div class="box"><div class="row"><button class="btn danger">Delete</button><button class="btn danger solid">Delete</button></div><code class="n">.btn.danger / .danger.solid</code></div>
+      <div class="box"><div class="row"><button class="ibtn" aria-label="追加"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button class="ibtn" aria-label="検索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></button></div><code class="n">.ibtn</code></div>
+      <div class="box"><div class="seg"><button aria-pressed="true">List</button><button aria-pressed="false">Card</button><button aria-pressed="false">Compact</button></div><code class="n">.seg</code></div>
+      <div class="box"><div class="pills"><button class="pill" aria-pressed="true">All</button><button class="pill" aria-pressed="false">Article</button><button class="pill" aria-pressed="false">HTML</button></div><code class="n">.pill</code></div>
+    </div>
+  </section>
+
+  <section id="inputs">
+    <h2 class="doto">Inputs</h2>
+    <div class="grid">
+      <div class="box"><label class="field">Title<input class="input" value="牛乳を買う"></label><code class="n">.field .input</code></div>
+      <div class="box"><input class="input search" placeholder="Search"><code class="n">.input.search</code></div>
+      <div class="box"><label class="field">Due<input class="input date" placeholder="yyyy-MM-dd" value="2026-12-20"></label><code class="n">.input.date</code></div>
+      <div class="box"><label class="field">Name<input class="input err" value=""></label><span class="err-msg">名前を入れてください</span><code class="n">.input.err .err-msg</code></div>
+      <div class="box"><div class="row"><input class="chk" type="checkbox" aria-label="未完了"><input class="chk" type="checkbox" checked aria-label="完了"></div><code class="n">.chk</code></div>
+    </div>
+  </section>
+
+  <section id="chips">
+    <h2 class="doto">Chips</h2>
+    <div class="box">
+      <div class="row">
+        <span class="chip">Chip</span>
+        <span class="chip do"><span class="date">2026-12-15</span></span>
+        <span class="chip now"><span class="date">Today</span></span>
+        <span class="chip over"><span class="k">Due</span><span class="date">2026-12-12</span></span>
+        <span class="chip ai">@Agent</span>
+        <span class="chip">@Human</span>
+        <span class="chip tag">#Private</span>
+      </div>
+      <code class="n">.chip / .do / .now / .over / .ai / .tag</code>
+    </div>
+  </section>
+
+  <section id="menus">
+    <h2 class="doto">Menus</h2>
+    <div class="grid">
+      <div class="box">
+        <div class="dd">
+          <button class="dd-btn" aria-expanded="true" id="ddb">Updated <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 4 4 4 4-4"/></svg></button>
+          <div class="dd-menu left static" role="listbox" id="ddm">
+            <button class="dd-opt" role="option" aria-selected="true">Updated</button>
+            <button class="dd-opt" role="option" aria-selected="false">Created</button>
+            <button class="dd-opt" role="option" aria-selected="false">Title <span class="sub">A–Z</span></button>
+            <hr>
+            <button class="dd-opt" role="option" aria-selected="false">Manual</button>
+          </div>
+        </div>
+        <code class="n">.dd .dd-btn .dd-menu .dd-opt</code>
+      </div>
+      <div class="box">
+        <div class="gwrap list">
+          <div class="gscroll y" id="gs"></div>
+          <i class="glass t" aria-hidden="true"></i><i class="glass b" aria-hidden="true"></i>
+        </div>
+        <code class="n">.gwrap .gscroll.y .glass</code>
+      </div>
+    </div>
+  </section>
+
+  <section id="priority">
+    <h2 class="doto">Priority</h2>
+    <div class="box" style="max-width: 420px">
+      <div class="prisel" id="prisel"></div>
+      <div class="prisel-lbl"><span>High</span><span>Low</span></div>
+      <code class="n">.prisel button.pri[data-p]</code>
+    </div>
+  </section>
+
+  <section id="cards">
+    <h2 class="doto">Cards</h2>
+    <ul class="cards">
+      <li><article class="card"><div class="media">MD</div><header><time>2026-12-10</time><h3><a class="card-link" href="#cards">読書メモの書き方</a></h3></header><p class="excerpt">サンプルの抜粋です。カード全体が 1 つのリンクになり、押すと影が縮みます。</p><div class="card-tags"><span>#note</span></div></article></li>
+      <li><article class="card"><div class="media ink">HTML</div><header><time>2026-12-01</time><h3><a class="card-link" href="#cards">小さな天気カード</a></h3></header><p class="excerpt">HTML の作品は濃い地のメディアになります。</p><div class="card-tags"><span>#widget</span><span>#html</span></div></article></li>
+      <li><div class="sheet"><h3 class="doto" style="font-size: 20px">Sheet</h3><p class="note">画面の大きな面。中に一覧やフォームを置きます。</p><code class="n">.sheet</code></div></li>
+    </ul>
+  </section>
+
+  <section id="feedback">
+    <h2 class="doto">Feedback</h2>
+    <div class="grid">
+      <div class="box">
+        <div class="demo"><div class="toaster" style="bottom: 16px"><div class="toast"><span class="text">完了にしました</span><button class="act">Undo</button><button class="x" aria-label="閉じる"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="2"><path d="m3 3 8 8M11 3l-8 8"/></svg></button></div><div class="toast info"><span class="text">リンクをコピーしました</span></div><div class="toast error"><span class="text">保存できませんでした</span></div></div></div>
+        <code class="n">.toaster .toast / .info / .error</code>
+      </div>
+      <div class="box">
+        <div class="demo"><div class="busy" role="status"><span class="busy-spin" id="spin" aria-hidden="true"></span><span class="sr-only">読み込み中</span></div></div>
+        <code class="n">.busy .busy-spin</code>
+      </div>
+      <div class="box">
+        <div class="stack"><span class="skel" style="width: 50%; height: 24px"></span><span class="skel" style="width: 100%"></span><span class="skel" style="width: 75%"></span><p class="empty" style="margin: 8px 0 0">No Tasks</p></div>
+        <code class="n">.skel / .empty</code>
+      </div>
+      <div class="box">
+        <div class="row"><button class="btn danger" id="del">Delete</button></div>
+        <code class="n">dialog.confirm</code>
+      </div>
+    </div>
+    <dialog class="confirm" id="dlg">
+      <form method="dialog" class="confirm-body">
+        <h2>「読書メモ」を削除しますか?</h2>
+        <p>削除したメモは元に戻せません。</p>
+        <div class="confirm-actions"><button class="btn" value="cancel">Cancel</button><button class="btn danger solid" value="ok">Delete</button></div>
+      </form>
+    </dialog>
+  </section>
+
+  <section id="prose">
+    <h2 class="doto">Prose</h2>
+    <div class="sheet">
+      <div class="prose">
+        <h2>週末の買い物</h2>
+        <p>サンプルの本文です。<a href="#prose">リンク</a>と<code>インラインのコード</code>を含みます。</p>
+        <ul><li>パン</li><li>卵</li><li>りんご</li></ul>
+        <blockquote><p>引用はミントの面になります。</p></blockquote>
+        <pre><code>const list = ["bread", "eggs"];</code></pre>
+        <div class="table-scroll"><table><thead><tr><th>Item</th><th>Count</th></tr></thead><tbody><tr><td>パン</td><td>1</td></tr><tr><td>卵</td><td>6</td></tr></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="use">
+    <h2 class="doto">Use</h2>
+    <div class="grid">
+      <div class="box"><span class="doto">App</span><pre class="use" id="u1">pnpm add github:kurazuuuuuu/krz-tech-design-system#v0.1.0
+
+import "krz-tech-design-system/krz.css";</pre><button class="btn small" data-copy="u1">Copy</button></div>
+      <div class="box"><span class="doto">Fonts</span><pre class="use" id="u2">&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@0..100,100..900&amp;family=Zen+Maru+Gothic:wght@500;700;900&amp;family=Poppins:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"&gt;</pre><button class="btn small" data-copy="u2">Copy</button></div>
+      <div class="box"><span class="doto">Theme</span><pre class="use" id="u3">&lt;html data-theme="auto"&gt;  &lt;!-- light / dark / auto --&gt;</pre><button class="btn small" data-copy="u3">Copy</button></div>
+    </div>
+    <p class="note" style="margin-top: 14px">プロトタイプのアーティファクトでは dist/krz.css をページと同じ場所のファイルとして一緒に出します。詳しくはリポジトリの docs/ にあります。</p>
+  </section>
+</main>
+
+<footer><div class="inner row" style="justify-content: space-between"><span class="doto">krz-tech</span><span>MIT License</span></div></footer>
+
+<script type="module">
+import { busySpin, glassScroll } from "../js/krz.js";
+{
+  const $ = (s) => document.querySelector(s);
+  const sections = [...document.querySelectorAll("main section")];
+  $("nav.toc .inner").innerHTML = sections.map((s) => `<a class="pill" href="#${s.id}">${s.querySelector("h2").textContent}</a>`).join("");
+
+  const colors = ["bg", "surface", "surface-mint", "primary", "primary-light", "primary-deep", "primary-text", "neon", "ink", "ink-sub", "border", "rule", "invert-bg", "invert-fg", "error", "error-bg", "info", "info-bg", "warn", "code-bg"];
+  $("#swatches").innerHTML = colors.map((c) => `<div class="swr"><div class="sw"><span data-theme="light" style="background: var(--color-${c})"></span><span data-theme="dark" style="background: var(--color-${c})"></span></div><b>${c}</b><code class="n">--color-${c}</code></div>`).join("");
+  $("#prio").innerHTML = Array.from({ length: 10 }, (_, i) => `<span class="pri" data-p="${i}" title="--p${i}"></span>`).join("");
+  $("#prisel").innerHTML = Array.from({ length: 10 }, (_, i) => `<button class="pri" data-p="${i}" aria-pressed="${i === 2}" aria-label="優先度 ${i}"></button>`).join("");
+  $("#prisel").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    for (const x of $("#prisel").children) x.setAttribute("aria-pressed", String(x === b));
+  });
+  $("#space").innerHTML = [1, 2, 3, 4, 5, 6, 7].map((n) => `<div><i style="width: var(--space-${n})"></i><code class="n">--space-${n}</code></div>`).join("");
+  $("#radius").innerHTML = ["sm", "md", "card", "pill"].map((r) => `<div style="border-radius: var(--radius-${r})"><code class="n">${r}</code></div>`).join("");
+
+  const items = ["牛乳を買う", "図書館に本を返す", "植木に水をやる", "自転車の空気を入れる", "読書メモを書く", "傘を持っていく", "電池を買う", "棚を片付ける", "写真を整理する", "郵便を出す", "靴を洗う", "献立を考える"];
+  $("#gs").innerHTML = items.map((t, i) => `<div class="task"><input class="chk" type="checkbox" aria-label="完了"><span class="pri" data-p="${i % 10}"></span><span class="t">${t}</span></div>`).join("");
+  glassScroll($("#gs"));
+  busySpin($("#spin"));
+
+  $("#ddb").addEventListener("click", () => {
+    const open = $("#ddb").getAttribute("aria-expanded") === "true";
+    $("#ddb").setAttribute("aria-expanded", String(!open));
+    $("#ddm").hidden = open;
+  });
+  $("#ddm").addEventListener("click", (e) => {
+    const o = e.target.closest(".dd-opt");
+    if (!o) return;
+    for (const x of $("#ddm").querySelectorAll(".dd-opt")) x.setAttribute("aria-selected", String(x === o));
+    $("#ddb").firstChild.textContent = o.firstChild.textContent.trim() + " ";
+  });
+  $("#del").addEventListener("click", () => $("#dlg").showModal());
+  for (const b of document.querySelectorAll("[data-copy]")) {
+    b.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent);
+        b.textContent = "Copied";
+      } catch {
+        b.textContent = "Failed";
+      }
+      setTimeout(() => (b.textContent = "Copy"), 1500);
+    });
+  }
+}
+</script>
+</body>
+</html>
