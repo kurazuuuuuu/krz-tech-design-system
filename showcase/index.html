@@ -10,7 +10,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@0..100,100..900&family=Zen+Maru+Gothic:wght@500;700;900&family=Poppins:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="../dist/krz.css">
 <style>
-/* 見本のページだけの並べ方 */
+/* 見本のページだけの並べ方。ページはライト固定(閲覧画面の data-theme に従わない)。ダークは Dark の節で見せる */
+:root, :root[data-theme] { color-scheme: light; }
 html { scroll-padding-top: 72px; }
 .mast { background: var(--color-primary); color: var(--color-on-accent); padding-block: 28px clamp(64px, 12vw, 140px); clip-path: polygon(0 0, 100% 0, 100% calc(100% - min(10vw, 110px)), 0 100%); }
 .mast .inner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
@@ -45,6 +46,8 @@ code.n { font-size: 12px; color: var(--color-ink-sub); }
 .scale i { display: block; height: 16px; background: var(--color-primary); border-radius: 2px; }
 .shapes { display: flex; flex-wrap: wrap; gap: 18px; }
 .shapes div { width: 96px; height: 72px; background: var(--color-surface); border: var(--border); display: grid; place-items: center; }
+.dark { padding: 24px; border-radius: var(--radius-card); border: var(--border); display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); align-items: start; }
+.dark .sheet { padding: 18px; display: grid; gap: 4px; }
 .demo { position: relative; min-height: 180px; overflow: hidden; border-radius: var(--radius-card); border: var(--border); background: var(--color-bg); }
 .demo .busy, .demo .toaster { position: absolute; }
 .demo .toaster { left: 12px; right: 12px; translate: none; width: auto; }
@@ -227,6 +230,31 @@ footer { margin-top: 56px; padding-block: 24px; background: var(--color-primary)
         <div class="confirm-actions"><button class="btn" value="cancel">Cancel</button><button class="btn danger solid" value="ok">Delete</button></div>
       </form>
     </dialog>
+  </section>
+
+  <section id="dark">
+    <h2 class="doto">Dark</h2>
+    <div class="dark" data-theme="dark">
+      <div class="sheet">
+        <div class="row" style="justify-content: space-between"><h3 class="doto" style="font-size: 20px">Today</h3><span class="date">2026-12-14</span></div>
+        <div class="task"><input class="chk" type="checkbox" aria-label="完了"><span class="pri" data-p="1"></span><span class="t">牛乳を買う</span><span class="chip now"><span class="date">Today</span></span></div>
+        <div class="task"><input class="chk" type="checkbox" aria-label="完了"><span class="pri" data-p="4"></span><span class="t">図書館に本を返す</span><span class="chip over"><span class="k">Due</span><span class="date">2026-12-12</span></span></div>
+        <div class="task done"><input class="chk" type="checkbox" checked aria-label="完了"><span class="pri" data-p="7"></span><span class="t">植木に水をやる</span><span class="chip ai">@Agent</span></div>
+      </div>
+      <div class="stack">
+        <div class="row"><button class="btn primary">Save</button><button class="btn">Cancel</button><button class="btn ink">Open</button></div>
+        <div class="row"><button class="btn danger">Delete</button><button class="btn danger solid">Delete</button><button class="ibtn" aria-label="追加"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+        <div class="seg"><button aria-pressed="true">List</button><button aria-pressed="false">Card</button><button aria-pressed="false">Compact</button></div>
+        <label class="field">Due<input class="input date" value="2026-12-20"></label>
+        <input class="input search" placeholder="Search">
+        <div class="row"><span class="chip do"><span class="date">2026-12-15</span></span><span class="chip">@Human</span><span class="chip tag">#Private</span></div>
+      </div>
+      <div class="stack">
+        <article class="card"><div class="media ink">HTML</div><header><time>2026-12-01</time><h3>小さな天気カード</h3></header><div class="card-tags"><span>#widget</span></div></article>
+        <div class="toast"><span class="text">完了にしました</span><button class="act">Undo</button></div>
+        <div class="toast error"><span class="text">保存できませんでした</span></div>
+      </div>
+    </div>
   </section>
 
   <section id="prose">
