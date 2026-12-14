@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../dist/krz.css">
 <style>
 /* 見本のページだけの並べ方。ページはライト固定(閲覧画面の data-theme に従わない)。ダークは Dark の節で見せる */
-:root, :root[data-theme] { color-scheme: light; }
+html:root, html:root[data-theme] { color-scheme: light !important; }
 html { scroll-padding-top: 72px; }
 .mast { background: var(--color-primary); color: var(--color-on-accent); padding-block: 28px clamp(64px, 12vw, 140px); clip-path: polygon(0 0, 100% 0, 100% calc(100% - min(10vw, 110px)), 0 100%); }
 .mast .inner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
