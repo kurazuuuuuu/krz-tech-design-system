@@ -1,0 +1,265 @@
+/* 部品。class 名は Deck と同じ。状態は aria-* と data-* で表す */
+
+/* 面 */
+.sheet { background: var(--color-surface); border: var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: clamp(16px, 3vw, 28px); }
+
+/* ボタン */
+.btn { color: var(--color-ink); text-decoration: none; min-height: 44px; padding: 0 20px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; border: var(--border); border-radius: var(--radius-pill); background: var(--color-surface); cursor: pointer; white-space: nowrap; transition: background var(--ease), translate var(--ease), box-shadow var(--ease); }
+.btn:hover { background: var(--color-neon); color: var(--color-on-accent); }
+.btn.primary { background: var(--color-primary); color: var(--color-on-accent); box-shadow: var(--shadow-button); }
+.btn.primary:hover { background: var(--color-neon); color: var(--color-on-accent); }
+.btn.primary:active { translate: 3px 3px; box-shadow: 0 0 0 var(--color-border); }
+.btn.ink { background: var(--color-invert-bg); color: var(--color-invert-fg); }
+.btn.ink:hover { color: var(--color-on-accent); background: var(--color-neon); }
+.btn.danger { color: var(--color-error); border-color: var(--color-error); }
+.btn.danger:hover { background: var(--color-error-bg); color: var(--color-error); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; background: var(--color-surface); color: var(--color-ink); box-shadow: none; }
+.btn.small { min-height: 36px; padding: 0 14px; font-size: calc(13px * var(--ts, 1)); }
+.ibtn { color: var(--color-ink); width: 44px; height: 44px; flex: none; display: inline-grid; place-items: center; border: var(--border); border-radius: 50%; background: var(--color-surface); cursor: pointer; transition: background var(--ease); }
+.ibtn:hover { background: var(--color-neon); color: var(--color-on-accent); }
+.ibtn svg { width: 20px; height: 20px; }
+
+/* 入力 */
+.field { display: grid; gap: 4px; font-size: calc(13px * var(--ts, 1)); font-weight: 700; }
+.input { min-height: 44px; padding: 0 14px; font-size: calc(16px * var(--ts, 1)); font-weight: 500; border: var(--border); border-radius: var(--radius-md); background: var(--color-surface); width: 100%; }
+.input::placeholder { color: var(--color-ink-sub); opacity: 1; }
+.input.search { border-radius: var(--radius-pill); padding-inline: 18px; }
+.input.date { font-family: var(--font-display); font-variation-settings: var(--doto); font-weight: 900; font-size: calc(18px * var(--ts, 1)); letter-spacing: 0.04em; }
+.input.date::placeholder { font-family: var(--font-body); font-weight: 500; font-size: calc(14px * var(--ts, 1)); letter-spacing: 0; }
+.input.err { border-color: var(--color-error); }
+.err-msg { color: var(--color-error); font-size: calc(12px * var(--ts, 1)); font-weight: 700; }
+
+.chk { appearance: none; flex: none; width: 22px; height: 22px; margin: 0; border: var(--border); border-radius: var(--radius-sm); background: var(--color-surface); cursor: pointer; display: grid; place-items: center; transition: background var(--ease); }
+.chk:hover { background: var(--color-surface-mint); }
+.chk::after { content: ""; width: 10px; height: 6px; border: solid var(--color-on-accent); border-width: 0 0 3px 3px; rotate: -45deg; translate: 0 -1px; opacity: 0; }
+.chk:checked { background: var(--color-primary); }
+.chk:checked::after { opacity: 1; }
+.hit { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; cursor: pointer; }
+
+/* チップ */
+.chip { color: var(--color-ink); display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; min-height: 30px; font-family: var(--font-latin); font-size: calc(12px * var(--ts, 1)); font-weight: 700; line-height: 1; border: 2px solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-surface); white-space: nowrap; }
+.chip .date { display: block; }
+.chip .k { font-family: var(--font-body); font-size: calc(11px * var(--ts, 1)); }
+.chip.do { background: var(--color-surface-mint); }
+.chip.now { background: var(--color-primary); color: var(--color-on-accent); }
+.chip.over { color: var(--color-error); border-color: var(--color-error); background: var(--color-error-bg); }
+.chip.ai { background: var(--color-neon); color: var(--color-on-accent); }
+.chip.tag { border-color: transparent; background: transparent; color: var(--color-primary-text); padding: 0 2px; }
+
+.seg { display: inline-flex; border: var(--border); border-radius: var(--radius-pill); overflow: hidden; background: var(--color-surface); flex: none; }
+.seg :is(button, a) { min-height: 36px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; border: 0; background: none; color: inherit; text-decoration: none; font-size: calc(13px * var(--ts, 1)); font-weight: 700; cursor: pointer; }
+.seg :is(button, a) svg { width: 15px; height: 15px; flex: none; }
+.seg :is(button, a) + :is(button, a) { border-left: 2px solid var(--color-border); }
+.seg :is(button[aria-pressed="true"], a[aria-current="page"]) { background: var(--color-invert-bg); color: var(--color-invert-fg); }
+
+/* プルダウン(OS 標準は使わない) */
+.dd { position: relative; flex: none; }
+.dd-btn { min-height: 36px; display: inline-flex; align-items: center; gap: 8px; padding: 0 10px 0 14px; border: 2px solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-surface-mint); cursor: pointer; font-weight: 700; font-size: calc(13px * var(--ts, 1)); transition: background var(--ease); }
+.dd-btn:hover, .dd-btn[aria-expanded="true"] { background: var(--color-neon); color: var(--color-on-accent); }
+.dd-btn svg { width: 12px; height: 12px; transition: rotate var(--ease); }
+.dd-btn[aria-expanded="true"] svg { rotate: 180deg; }
+.dd-menu { position: absolute; top: calc(100% + 8px); right: 0; z-index: 20; min-width: 250px; padding: 6px; display: grid; gap: 2px; background: var(--color-surface); border: var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+.dd-menu.left { right: auto; left: 0; }
+.dd-menu.up { top: auto; bottom: calc(100% + 8px); }
+.dd-opt { white-space: nowrap; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; padding: 0 12px; border: 0; border-radius: var(--radius-md); background: none; cursor: pointer; text-align: left; font-weight: 700; font-size: calc(13px * var(--ts, 1)); }
+.dd-opt .sub { font-size: calc(11px * var(--ts, 1)); font-weight: 700; color: var(--color-ink-sub); }
+.dd-opt:hover, .dd-opt.is-active { background: var(--color-surface-mint); }
+.dd-opt:focus-visible { outline: 2px solid var(--color-primary-deep); outline-offset: -2px; }
+.dd-opt[aria-selected="true"] { background: var(--color-invert-bg); color: var(--color-invert-fg); }
+.dd-opt[aria-selected="true"] .sub { color: var(--color-invert-fg); }
+.dd-menu hr { border: 0; border-top: 1px solid var(--color-rule); margin: 4px 2px; }
+.dd-menu .input { min-height: 38px; font-size: calc(15px * var(--ts, 1)); padding: 0 10px; }
+
+/* 優先度 */
+[data-p="0"] { --pc: var(--p0); --pt: light-dark(#8cff7a, #101b14); }
+[data-p="1"] { --pc: var(--p1); --pt: light-dark(#fff, #101b14); }
+[data-p="2"] { --pc: var(--p2); --pt: light-dark(#fff, #101b14); }
+[data-p="3"] { --pc: var(--p3); --pt: var(--color-ink); }
+[data-p="4"] { --pc: var(--p4); --pt: var(--color-ink); }
+[data-p="5"] { --pc: var(--p5); --pt: var(--color-ink); }
+[data-p="6"] { --pc: var(--p6); --pt: var(--color-ink); }
+[data-p="7"] { --pc: var(--p7); --pt: var(--color-ink); }
+[data-p="8"] { --pc: var(--p8); --pt: var(--color-ink); }
+[data-p="9"] { --pc: var(--p9); --pt: var(--color-ink); }
+.pri { display: inline-block; width: 22px; height: 22px; padding: 0; border: 2px solid var(--color-border); border-radius: var(--radius-sm); }
+.pri[data-p] { background: var(--pc); color: var(--pt); }
+.prisel { display: grid; grid-template-columns: repeat(10, 1fr); border: var(--border); border-radius: var(--radius-pill); overflow: hidden; height: 32px; }
+.prisel button.pri { width: auto; height: 100%; border: 0; border-radius: 0; border-left: 1px solid light-dark(rgb(22 36 27 / 0.25), rgb(13 21 16 / 0.5)); cursor: pointer; }
+.prisel button.pri:first-child { border-left: 0; }
+/* 両端は枠の丸みに合わせる。選択の縁(inset の影)も同じ丸みになる */
+.prisel button.pri:first-child { border-radius: 14px 0 0 14px; }
+.prisel button.pri:last-child { border-radius: 0 14px 14px 0; }
+.prisel button[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--color-neon), inset 0 0 0 5px var(--color-on-accent); }
+@media (forced-colors: active) { .prisel button[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -2px; } }
+.prisel-lbl { display: flex; justify-content: space-between; font-size: calc(11px * var(--ts, 1)); font-weight: 700; color: var(--color-ink-sub); margin-top: 4px; }
+
+.empty { padding: 16px; font-weight: 700; color: var(--color-ink-sub); text-align: center; list-style: none; }
+
+/* ガラスのフェード(続きがある側だけ)。編集欄とプレビューには付けない */
+@property --ft { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fb { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fl { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fr { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.gscroll { --ft: 0px; --fb: 0px; --fl: 0px; --fr: 0px; --gl: 0px; transition: --ft 0.2s, --fb 0.2s, --fl 0.2s, --fr 0.2s; }
+.gscroll.y { overflow-y: auto; mask-image: linear-gradient(to bottom, transparent 0, #000 var(--ft), #000 calc(100% - var(--fb)), transparent 100%); }
+.gscroll.x { overflow-x: auto; mask-image: linear-gradient(to right, #000 0, #000 var(--gl), transparent var(--gl), #000 calc(var(--gl) + var(--fl)), #000 calc(100% - var(--fr)), transparent 100%), linear-gradient(#000, #000); }
+.gscroll.x:not(.more-l) { mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--fr)), transparent 100%), linear-gradient(#000, #000); }
+/* 横スクロールのバーは端のぼかしに入れず(下 12px は常に見せる)、つまみが動く範囲は固定の列の右から、角の丸みの手前まで */
+.gscroll.x { mask-size: 100% 100%, 100% 12px; mask-position: 0 0, 0 100%; mask-repeat: no-repeat; }
+.gscroll.x::-webkit-scrollbar-track { margin-left: calc(var(--gl) + 6px); margin-right: 14px; }
+.gscroll.more-t { --ft: 28px; }
+.gscroll.more-b { --fb: 56px; }
+.gscroll.more-l { --fl: 40px; }
+.gscroll.more-r { --fr: 56px; }
+.gwrap { position: relative; min-height: 0; display: flex; flex-direction: column; }
+.gwrap > .gscroll { flex: 1; min-height: 0; }
+.glass { position: absolute; pointer-events: none; opacity: 0; transition: opacity 0.2s; backdrop-filter: blur(8px) saturate(1.4); -webkit-backdrop-filter: blur(8px) saturate(1.4); z-index: 3; }
+.glass.b { left: 0; right: 0; bottom: 0; height: 56px; mask-image: linear-gradient(to top, #000, transparent); }
+.glass.t { left: 0; right: 0; top: 0; height: 28px; mask-image: linear-gradient(to bottom, #000, transparent); }
+.glass.r { top: 0; bottom: 0; right: 0; width: 56px; mask-image: linear-gradient(to left, #000, transparent); }
+.glass.l { top: 0; bottom: 0; width: 40px; mask-image: linear-gradient(to right, #000, transparent); }
+.gwrap:has(> .more-b) > .glass.b, .gwrap:has(> .more-t) > .glass.t, .gwrap:has(> .more-r) > .glass.r, .gwrap:has(> .more-l) > .glass.l { opacity: 1; }
+
+/* トースト。.toaster に積み、画面下中央に出す。.act は「元に戻す」などの操作 */
+.toaster { position: fixed; left: 50%; bottom: 24px; translate: -50% 0; z-index: 60; display: grid; justify-items: center; gap: 8px; width: max-content; max-width: calc(100vw - 32px); pointer-events: none; }
+.toast { pointer-events: auto; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 18px; border: var(--border); border-radius: var(--radius-pill); background: var(--color-toast-bg); color: var(--color-neon); font-weight: 700; font-size: calc(13px * var(--ts, 1)); box-shadow: var(--shadow-card-hover); }
+.toast.info { background: var(--color-surface); color: var(--color-ink); }
+.toast.error { background: var(--color-error-bg); color: var(--color-error); border-color: var(--color-error); }
+.toast .text { overflow-wrap: anywhere; }
+.toast .x { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; opacity: 0.7; }
+.toast .x:hover { opacity: 1; background: rgb(255 255 255 / 0.15); }
+.toast.info .x:hover, .toast.error .x:hover { background: light-dark(rgb(22 36 27 / 0.08), rgb(230 244 234 / 0.12)); }
+.toast .x svg { width: 14px; height: 14px; }
+.toast-enter-active, .toast-leave-active { transition: opacity 0.22s ease-out, translate 0.22s ease-out; }
+.toast-enter-from, .toast-leave-to { opacity: 0; translate: 0 12px; }
+
+/* 確認ダイアログ。<dialog class="confirm"> を showModal() で開く。window.confirm は使わない */
+.confirm { width: min(420px, calc(100vw - 32px)); padding: 0; border: var(--border); border-radius: var(--radius-card); background: var(--color-surface); color: var(--color-ink); box-shadow: var(--shadow-card); }
+.confirm::backdrop { background: var(--color-backdrop); backdrop-filter: blur(2px); }
+.confirm[open] { animation: confirm-in 0.2s ease-out; }
+.confirm-body { display: grid; gap: 12px; padding: 22px 22px 18px; }
+.confirm h2 { font-size: calc(17px * var(--ts, 1)); line-height: 1.5; overflow-wrap: anywhere; }
+.confirm p { margin: 0; color: var(--color-ink-sub); font-size: calc(14px * var(--ts, 1)); line-height: 1.7; }
+.confirm-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+.btn.danger.solid { background: var(--color-error-solid); color: #fff; border-color: var(--color-border); box-shadow: var(--shadow-button); }
+.btn.danger.solid:hover { background: var(--color-error-solid-hover); color: #fff; }
+@keyframes confirm-in { from { opacity: 0; translate: 0 8px; } }
+
+/* メニューの開閉。上から少し落ちて開き、すっと消える。class 名は Vue の <Transition name="dd"> に合わせてある */
+.dd-menu { transform-origin: top right; }
+.dd-menu.left { transform-origin: top left; }
+.dd-menu.up { transform-origin: bottom right; }
+.dd-menu.left.up { transform-origin: bottom left; }
+.dd-enter-active { transition: opacity .16s ease, scale .26s var(--ease-spring), translate .26s var(--ease-spring); }
+.dd-leave-active { transition: opacity .12s ease-in, scale .12s ease-in, translate .12s ease-in; }
+.dd-enter-from, .dd-leave-to { opacity: 0; scale: .94; translate: 0 -6px; }
+.dd-menu.up.dd-enter-from, .dd-menu.up.dd-leave-to { translate: 0 6px; }
+
+/* 読み込み中。サーバーの返事を待つ操作は画面全体を暗くし(.busy)、中身を待つ場所はスケルトンにする */
+.busy-catch { position: fixed; inset: 0; z-index: 54; cursor: progress; }
+.busy { position: fixed; inset: 0; z-index: 55; display: grid; place-items: center; background: var(--color-busy); cursor: progress; view-transition-name: busy; }
+::view-transition-group(busy) { z-index: 3; animation: none; }
+/* ドット絵の輪(四角い画素)。各画素は点くか消えるかだけで、点いた弧(輪の 3 割)が 1 秒で一周する */
+.busy-spin { display: grid; grid-template-columns: repeat(var(--n), 9px); grid-template-rows: repeat(var(--n), 9px); gap: 1px; }
+.busy-spin i { width: 9px; height: 9px; border-radius: 1px; background: var(--color-neon); opacity: 0.18; animation: busy-dot var(--dur, 1s) linear infinite; animation-delay: calc((var(--t) - 1) * var(--dur, 1s)); }
+@keyframes busy-dot { 0%, 30% { opacity: 1; } 30.01%, 100% { opacity: 0.18; } }
+/* .busy-spin の画素は js/krz.js の busySpin() で作る。出るときは少し遅らせてふわっと、消えるときはすぐ(消える間は入力を止めない) */
+.busy-enter-active { transition: opacity 0.18s ease-out; }
+.busy-leave-active { transition: opacity 0.14s ease-in; pointer-events: none; }
+.busy-enter-from, .busy-leave-to { opacity: 0; }
+/* スケルトンはスピナーと同じドット絵: 6px の四角い画素を 8px 間隔に並べ、明るい帯が画素ごとに点いたり消えたりしながら横へ動く。
+   大きさは 8 の倍数(16, 24, 32, 40, 48)にすると画素が欠けない。幅の端数は space で画素の間に配る */
+.skel, .skel-text {
+  --skel-c: var(--color-surface-mint);
+  --skel-hi: var(--color-primary-light);
+  --px: linear-gradient(90deg, #000 6px, transparent 6px) 0 0 / 8px 8px space, linear-gradient(#000 6px, transparent 6px) 0 0 / 8px 8px space;
+  background: linear-gradient(90deg, var(--skel-c) 40%, var(--skel-hi) 40% 52%, var(--skel-c) 52%) 100% 0 / 300% 100%;
+  -webkit-mask: var(--px);
+  -webkit-mask-composite: source-in;
+  mask: var(--px);
+  mask-composite: intersect;
+  animation: skel-sweep 1.6s steps(20) infinite;
+}
+.skel { display: block; height: 16px; }
+.skel-text { color: transparent !important; }
+@keyframes skel-sweep { to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .skel, .skel-text { animation: none; } .busy-spin { --dur: 3s; } }
+.toast .act { flex: none; height: 28px; padding: 0 12px; border: 2px solid currentColor; border-radius: var(--radius-pill); background: none; color: inherit; font: inherit; cursor: pointer; }
+.toast .act:hover { background: var(--color-neon); color: var(--color-on-accent); border-color: var(--color-neon); }
+
+/* フィルタのピル(押すと絞り込む)。押されている間は反転 */
+.pill { min-height: 36px; padding: 0.2rem 0.9rem; font-size: calc(13px * var(--ts, 1)); font-weight: 700; color: var(--color-ink); text-decoration: none; background: var(--color-surface); border: var(--border); border-radius: var(--radius-pill); cursor: pointer; transition: background var(--ease); }
+.pill:hover { background: var(--color-neon); color: var(--color-on-accent); }
+.pill[aria-pressed="true"], .pill[aria-current="page"] { color: var(--color-invert-fg); background: var(--color-invert-bg); }
+.pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+/* 空の状態は Doto で短く */
+.empty { font-family: var(--font-display); font-variation-settings: var(--doto); font-weight: 900; letter-spacing: 0.04em; }
+
+/* 記事のカード(ポートフォリオの artifacts)。カード全体を 1 つのリンクにするときは a.card-link を使う */
+.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 1.75rem; }
+.cards > li { display: grid; }
+.card { position: relative; display: flex; flex-direction: column; background: var(--color-surface); border: var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); overflow: hidden; transition: box-shadow var(--ease), translate var(--ease); }
+.card:has(a.card-link:hover) { translate: 3px 3px; box-shadow: var(--shadow-card-hover); }
+.card:has(a.card-link:focus-visible) { outline: 3px solid var(--color-primary-deep); outline-offset: 3px; }
+.card a.card-link { text-decoration: none; }
+.card a.card-link:focus-visible { outline: none; }
+.card a.card-link::after { content: ""; position: absolute; inset: 0; }
+.card .media { position: relative; display: flex; align-items: end; aspect-ratio: 16 / 9; padding: 1rem 1.4rem; font-family: var(--font-display); font-variation-settings: var(--doto); font-size: 3.5rem; line-height: 1; border-bottom: var(--border); background: var(--color-surface-mint); color: var(--color-primary-deep); }
+.card .media.ink { background: var(--color-invert-bg); color: var(--color-invert-fg); }
+.card .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.card header { padding: 1.1rem 1.4rem 0; }
+.card h2, .card h3 { margin: 0; font-size: 1.2rem; line-height: 1.45; }
+.card .excerpt { margin: 0.6rem 1.4rem 0; font-size: 0.92rem; line-height: 1.7; color: var(--color-ink-sub); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.card .card-tags { display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; margin: 0.6rem 1.4rem 0; font-size: 0.85rem; font-weight: 700; color: var(--color-primary-text); }
+.card > :last-child { margin-bottom: 1.4rem; }
+.card time { font-family: var(--font-latin); font-size: 0.85rem; font-weight: 600; color: var(--color-primary-text); }
+
+/* 追加・削除の動き(View Transitions でも、ふつうの animation でも使う) */
+@keyframes item-in { from { opacity: 0; scale: 0.85; translate: 0 12px; } }
+@keyframes item-out { to { opacity: 0; scale: 0.9; } }
+.item-in { animation: item-in 0.4s var(--ease-spring) both; }
+
+/* ---- サイト(ポートフォリオ)でよく使う部品 ---- */
+
+/* 大きめの押せるボタン(連絡先、もっと見る)。カードと同じ影で、押すと影が縮んで緑になる */
+.btn.lift { min-height: 0; padding: 0.9rem 1.5rem; border-radius: var(--radius-card); box-shadow: var(--shadow-card); transition: box-shadow var(--ease), translate var(--ease), background var(--ease); }
+.btn.lift:hover { translate: 3px 3px; background: var(--color-primary); color: var(--color-on-accent); box-shadow: var(--shadow-card-hover); }
+/* 丸いアイコンの大きい版(SNS のリンク) */
+.ibtn.lg { width: 48px; height: 48px; transition: background var(--ease), translate var(--ease), box-shadow var(--ease); }
+.ibtn.lg:hover { background: var(--color-primary); translate: 2px 2px; box-shadow: 1px 1px 0 var(--color-primary-deep); }
+
+/* 技術名などの小さなタグ */
+.chip.soft { min-height: 0; padding: 0.25rem 0.6rem; gap: 0.3rem; font-family: var(--font-body); font-size: calc(12.5px * var(--ts, 1)); font-weight: 600; background: var(--color-surface-mint); border: 1px solid var(--color-rule); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.45rem; list-style: none; margin: 0; padding: 0; }
+
+/* Doto の小さな札(MAIN / SUB、受賞など) */
+.badge { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.2rem 0.55rem; font-family: var(--font-display); font-variation-settings: "ROND" 100, "wght" 800; font-size: calc(11px * var(--ts, 1)); letter-spacing: 0.12em; line-height: 1.3; color: var(--color-ink); background: var(--color-surface); border: var(--border); border-radius: var(--radius-pill); }
+.badge.primary { background: var(--color-primary); color: var(--color-on-accent); }
+.badge.neon { background: var(--color-neon); color: var(--color-on-accent); }
+.badge.mint { background: var(--color-surface-mint); color: var(--color-ink-sub); }
+
+/* 中に余白を持つカード(制作物、スキル)。.press を付けるとホバーで押し込む */
+.card.pad { padding: 1.75rem; }
+.card.press, a.card { color: inherit; text-decoration: none; }
+.card.press:hover, a.card:hover { translate: 3px 3px; box-shadow: var(--shadow-card-hover); }
+/* カードの画像に、ホバーで斜めの帯が流れ込む(Topa'z のカード) */
+.card .media .slide-band { position: absolute; left: -20%; right: -20%; bottom: 16%; display: flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.3rem 1rem; font-size: 0.82rem; letter-spacing: 0.14em; line-height: 1.4; font-variation-settings: "ROND" 100, "wght" 800; color: var(--color-on-accent); background: var(--color-primary); border-block: var(--border); rotate: var(--deco-angle); translate: -30% 340%; opacity: 0; transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease; }
+.card .media img { transition: scale 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .media img { scale: 1.08; }
+  .card:hover .media .slide-band { translate: 0 0; opacity: 1; }
+}
+.card:focus-visible .media .slide-band, .card:focus-within .media .slide-band { translate: 0 0; opacity: 1; }
+
+/* 項目と値の表(プロフィール)。項目名は Doto、行は点線で区切る */
+.spec { margin: 0; padding: 0.5rem 1.5rem; background: var(--color-surface); border: var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+.spec > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 1rem; padding: 0.85rem 0; border-bottom: 1px dashed var(--color-rule); }
+.spec > div:last-child { border-bottom: 0; }
+.spec dt { font-family: var(--font-display); font-variation-settings: "ROND" 100, "wght" 800; font-size: 0.95rem; letter-spacing: 0.08em; color: var(--color-primary-text); padding-top: 0.1rem; }
+.spec dd { margin: 0; font-size: 0.95rem; }
+@media (max-width: 600px) { .spec { padding: 0.25rem 1.1rem; } .spec > div { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; } }
+
+/* 下線が伸びるリンク */
+.link { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; text-decoration: none; color: var(--color-primary-text); border-bottom: 2px solid transparent; transition: border-color var(--ease); }
+.link:hover { border-bottom-color: var(--color-primary); }

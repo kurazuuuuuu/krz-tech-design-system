@@ -1,0 +1,117 @@
+/*
+ * デザイントークン。名前は「分類-用途」。
+ * ライトとダークは light-dark() で 1 行に書く。どちらを使うかは color-scheme で決まる(既定はライト)。
+ *   <html data-theme="dark">              ダーク
+ *   <html data-theme="auto">              OS の設定に合わせる
+ *   <meta name="color-scheme" content="light dark">  同じく OS に合わせる(content="dark" ならダーク)
+ * data-theme は :root 以外にも付けられ、その中だけ色が切り替わる。
+ */
+:root {
+  color-scheme: light;
+
+  &:has(> head > meta[name="color-scheme"][content="light dark"]) { color-scheme: light dark; }
+  &:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+
+  /* 書体 */
+  --font-body: "Poppins", "Zen Maru Gothic", sans-serif;
+  --font-latin: "Poppins", sans-serif;
+  --font-display: "Doto", "Poppins", monospace;
+  --font-mono: "JetBrains Mono", "Zen Maru Gothic", monospace;
+  --doto: "ROND" 100, "wght" 900;
+  /* 本文の大きさと行間。既定はサイト(ポートフォリオ)。アプリは :root で 15px / 1.6 などに詰める */
+  --text-body: 16px;
+  --leading: 1.7;
+
+  /* 色 */
+  --color-bg: light-dark(#f3fbf6, #161b18);
+  --color-bg-dot: light-dark(rgb(79 207 114 / 0.22), rgb(142 182 154 / 0.1));
+  --color-surface: light-dark(#ffffff, #1e2420);
+  --color-surface-focus: light-dark(#fbfefc, #232a25);
+  --color-surface-mint: light-dark(#dff3ea, #252e28);
+  --color-code-bg: #131815;
+  --color-primary: light-dark(#4fcf72, #639e74);
+  --color-primary-light: light-dark(#9fe3b4, #2f4737);
+  --color-primary-deep: light-dark(#1f8f45, #7db88e);
+  --color-primary-text: light-dark(#1a7a3b, #87c298);
+  --color-neon: light-dark(#8cff7a, #84bd93);
+  --color-ink: light-dark(#16241b, #cbd6ce);
+  --color-ink-sub: light-dark(#4a5f52, #8b9d91);
+  --color-on-accent: light-dark(#16241b, #101612);
+  --color-invert-bg: light-dark(#16241b, #639e74);
+  --color-invert-fg: light-dark(#8cff7a, #101612);
+  --color-border: light-dark(#16241b, #617568);
+  --color-rule: light-dark(rgb(22 36 27 / 0.18), rgb(203 214 206 / 0.12));
+  --color-error: light-dark(#c62828, #d98282);
+  --color-error-bg: light-dark(#fdecea, #312021);
+  --color-error-solid: light-dark(#c62828, #b54545);
+  --color-error-solid-hover: light-dark(#a91f1f, #9c3838);
+  --color-info: light-dark(#2f6fd6, #84a8d9);
+  --color-info-bg: light-dark(#eaf2fd, #1f2936);
+  --color-warn: light-dark(#e8a317, #cfa454);
+  --color-backdrop: light-dark(rgb(22 36 27 / 0.35), rgb(8 11 9 / 0.62));
+  --color-busy: light-dark(rgb(22 36 27 / 0.42), rgb(8 11 9 / 0.66));
+  --color-toast-bg: light-dark(#16241b, #26332b);
+  --color-shadow-card: light-dark(#4fcf72, #25362b);
+  --color-shadow-btn: light-dark(#16241b, #101612);
+  /* サイトの節の地(3D などの背景を少し透かす) */
+  --color-band-mint: light-dark(rgb(223 243 234 / 0.92), rgb(37 46 40 / 0.92));
+  --color-band-white: light-dark(rgb(255 255 255 / 0.94), rgb(30 36 32 / 0.94));
+
+  /* 優先度(0 が最優先)。数字は画面に出さず、濃さだけで見せる */
+  --p0: light-dark(#16241b, #8fc49c);
+  --p1: light-dark(#1a4d2e, #79b087);
+  --p2: light-dark(#1f8f45, #649c74);
+  --p3: light-dark(#2fae58, #528561);
+  --p4: light-dark(#4fcf72, #447052);
+  --p5: light-dark(#77d993, #395e45);
+  --p6: light-dark(#9fe3b4, #314f3b);
+  --p7: light-dark(#bfecce, #2b4233);
+  --p8: light-dark(#d6f3e0, #26362c);
+  --p9: light-dark(#eaf8ef, #212c25);
+
+  /* 余白 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* 角丸 */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-card: 14px;
+  --radius-pill: 999px;
+
+  /* 斜めの形(ポートフォリオ)。帯の傾きと、節の上下を斜めに切る深さ */
+  --deco-angle: -12deg;
+  --section-cut: min(21.26vw, 320px);
+
+  /* 線と影 */
+  --border: 2px solid var(--color-border);
+  --shadow-card: 6px 6px 0 var(--color-shadow-card);
+  --shadow-card-hover: 3px 3px 0 var(--color-shadow-card);
+  --shadow-button: 3px 3px 0 var(--color-shadow-btn);
+
+  /* 動き */
+  --ease: 0.18s ease;
+  --ease-spring: cubic-bezier(0.34, 1.3, 0.64, 1);
+  --ease-page: cubic-bezier(0.45, 0, 0.15, 1);
+
+  /* ポートフォリオの旧名(移行が済んだら消す) */
+  --color-primary-rgb: 79 207 114;
+  --color-ink-rgb: 22 36 27;
+  --color-mint-rgb: 223 243 234;
+  --color-surface-rgb: 255 255 255;
+  --color-text-on-dark: #dff3ea;
+  --card-radius: var(--radius-card);
+  --card-shadow: var(--shadow-card);
+  --card-shadow-hover: var(--shadow-card-hover);
+}
+
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
+[data-theme="auto"] { color-scheme: light dark; }
+/* :root 以外で切り替えたときは、その中の地の色も付け直す */
+:not(:root)[data-theme] { background-color: var(--color-bg); color: var(--color-ink); }
