@@ -2,6 +2,10 @@
 
 正本は [css/tokens.css](../css/tokens.css)。名前は「分類-用途」。色はすべて `light-dark(ライト, ダーク)`。見本の Color で両方を並べて見られる。
 
+![色のトークン。左がライト、右がダーク](images/color.png)
+
+![ダークの部品](images/dark.png)
+
 | 分類 | 名前 | 使いどころ |
 | --- | --- | --- |
 | 本文 | `--text-body` `--leading` | 既定 16px / 1.7(サイト)。アプリは詰める |

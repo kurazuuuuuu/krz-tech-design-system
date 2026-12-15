@@ -5,7 +5,12 @@
   "license": "MIT",
   "type": "module",
   "repository": "github:kurazuuuuuu/krz-tech-design-system",
-  "files": ["css", "dist", "js", "LICENSE"],
+  "files": [
+    "css",
+    "dist",
+    "js",
+    "LICENSE"
+  ],
   "exports": {
     ".": "./dist/krz.css",
     "./krz.css": "./dist/krz.css",
@@ -16,7 +21,13 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check",
-    "showcase": "node scripts/build.mjs && node scripts/showcase.mjs"
+    "showcase": "node scripts/build.mjs && node scripts/showcase.mjs",
+    "screenshots": "node scripts/build.mjs && node scripts/showcase.mjs && node scripts/screenshots.mjs"
   },
-  "engines": { "node": ">=22" }
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
 }

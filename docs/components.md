@@ -2,6 +2,8 @@
 
 アプリ(Deck)の部品とサイト(ポートフォリオのトップと artifacts)の形の両方を持つ。アプリの部品の class 名は Deck と同じ。状態は `aria-pressed` `aria-selected` `aria-expanded` `aria-current` `data-p` で表し、見た目だけのクラスを増やさない。すべての例は見本(README のリンク)で動く。
 
+![ボタン、入力、チップ](images/components.png)
+
 | 部品 | class | メモ |
 | --- | --- | --- |
 | 面 | `.sheet` | 2px の枠、角丸 14、緑のずらした影 |
@@ -25,6 +27,8 @@
 | 動き | `.item-in`、keyframes `item-in` `item-out` | View Transitions の追加・削除にも使う |
 
 ## サイトの形(css/site.css と、部品のサイト向けの版)
+
+![斜めの節、見出し、カード、フッター](images/site.png)
 
 | 部品 | class | メモ |
 | --- | --- | --- |
