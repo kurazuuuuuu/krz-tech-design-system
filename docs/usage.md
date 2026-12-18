@@ -67,4 +67,5 @@ CSS には入れていない。`<head>` に次を置く(`css/fonts.css` を @imp
 | `glassScroll(el)` | `.gscroll` の続きがある側に `more-*` を付けてフェードさせる。戻り値で止める |
 | `busySpin(el, n)` | `.busy-spin` の中にドット絵の輪を作る |
 | `reveal()` | `[data-reveal]` が画面に入ったら `.is-revealed` を付ける |
+| `resolve(el)` | 再表示した要素に Resolve(`.resolve`)を頭から再生し、終わったら外す |
 | `crownSvg()` | ポートフォリオの王冠の SVG 文字列を返す |
