@@ -1,5 +1,5 @@
 // 部品を動かす小さな関数。フレームワークなしで使える。どれも任意
-// import { trackScrolling, glassScroll, busySpin } from "krz-tech-design-system/js/krz.js";
+// import { trackScrolling, glassScroll, busySpin, resolve } from "krz-tech-design-system/js/krz.js";
 
 // スクロールバーをスクロール中と端に寄ったときだけ出す(<html class="sb-auto"> と組み合わせる)
 export function trackScrolling(root = document) {
@@ -91,6 +91,16 @@ export function reveal(root = document) {
   }, { rootMargin: "0px 0px -10% 0px" });
   for (const el of els) io.observe(el);
   return () => io.disconnect();
+}
+
+// 再表示した要素に Resolve(.resolve)を頭から再生する。終わったら class を外す。戻り値で途中でやめる
+export function resolve(el) {
+  el.classList.remove("resolve");
+  void el.offsetWidth; // 付け直しても再生されるように、いったん描き直させる
+  el.classList.add("resolve");
+  const done = () => el.classList.remove("resolve");
+  el.addEventListener("animationend", done, { once: true });
+  return () => { el.removeEventListener("animationend", done); done(); };
 }
 
 // ポートフォリオの王冠(ドットで描いた輪郭)の SVG 文字列

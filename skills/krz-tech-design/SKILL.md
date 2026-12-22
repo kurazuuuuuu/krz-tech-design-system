@@ -20,5 +20,6 @@ description: krz-tech のプロジェクト(Deck、ポートフォリオ、artif
 - 絵文字、見出しの下の飾りの概要文、標語を入れない。
 - 画面の部品は英語、人が読む文(エラー、確認、説明、トースト)は日本語。見出し・項目名・日付・空の状態は Doto。日付は `yyyy-MM-dd`、今日は `Today`。
 - 見本・プロトタイプ・テストには架空のサンプルだけ。実際のタスクやメモ、仕事の内容、本人の URL・アカウント・住所・通勤路線は入れない。
+- 再表示される要素(読み込みや切り替えのあとに中身が出る、隠れていたものがまた出る)は Resolve(`.resolve`、JS なら `resolve(el)`)で出す。どこで使い、どこで使わないかは `docs/components.md` の「Resolve」。
 - ライトとダークは `data-theme`(`light` / `dark` / `auto`)で切り替わる。新しい色は両方の値を `light-dark()` で決める。
 - UI の変更はプロトタイプで合意してから実装する。デザインシステム自体を変えるときはリポジトリの docs/contributing.md に従い、`node scripts/build.mjs` で dist を作り直す。
